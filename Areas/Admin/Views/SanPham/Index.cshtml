@@ -1,0 +1,111 @@
+﻿@model IEnumerable<TMDT_NC.Models.Entity.SanPham>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Quản lý sản phẩm";
+    int i = 0;
+}
+
+<div class="content-header">
+    <h1>Quản lý sản phẩm</h1>
+    <div class="breadcrumb">
+        <a href="/Home/Admin">Admin</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Sản phẩm</span>
+    </div>
+</div>
+
+<!-- Card chứa danh sách -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center" style="margin-bottom: 10px;">
+        <h2 style="margin: 0;">Danh sách sản phẩm</h2>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Thêm mới
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped align-middle">
+        <thead>
+            <tr>
+                <th style="width:50px;">STT</th>
+                <th style="width:120px;">Hình ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Thương hiệu</th>
+                <th style="width:120px;">Giá</th>
+                <th style="width:100px;">Số lượng</th>
+                <th style="width:130px;">Ngày thêm</th>
+                <th style="width:160px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    i++;
+                    var anh = item.HinhAnhSanPhams.FirstOrDefault()?.HinhAnh;
+                    string imgSrc = !string.IsNullOrEmpty(anh)
+                    ? $"/images/products/{anh}"
+                    : "/images/no-image.png";
+
+                    <tr id="trow_@item.Id">
+                        <td>@i</td>
+                        <td>
+                            <img src="@imgSrc" alt="Ảnh sản phẩm" style="width:80px; height:80px; object-fit:cover; border-radius:6px; border:1px solid #ddd;">
+                        </td>
+                        <td>@item.TenSanPham</td>
+                        <td>@item.DanhMuc?.TenDanhMuc</td>
+                        <td>@item.ThuongHieu</td>
+                        <td>@item.Gia.ToString("N0") ₫</td>
+                        <td>@item.SoLuongTon</td>
+                        <td>@item.NgayThem?.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">
+                                <i class="fas fa-edit"></i> Sửa
+                            </a>
+                            <button type="button" class="btn btn-sm btn-danger btnDelete" data-id="@item.Id">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="9" class="text-center text-muted">Không có sản phẩm nào trong hệ thống.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".btnDelete").click(function () {
+                var id = $(this).data("id");
+               
+                var conf = confirm("Bạn có chắc chắn muốn xóa sản phẩm này?");
+                if (conf) {
+                    $.ajax({
+                        url: "/admin/SanPham/Delete",
+                        type: "POST",
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                $("#trow_" + id).remove();
+                            } else {
+                                alert(rs.message || "Không thể xóa sản phẩm!");
+                            }
+                        },
+                        error: function () {
+                            alert("Có lỗi xảy ra khi xóa sản phẩm!");
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

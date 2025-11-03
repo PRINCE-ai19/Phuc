@@ -1,0 +1,92 @@
+﻿@model IEnumerable<TMDT_NC.Models.Entity.TaiKhoan>
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Quản lý tài khoản";
+    int i = 0;
+}
+
+<partial name="_StatusMessage" />
+
+<!-- Content Header -->
+<div class="content-header">
+    <h1>Quản lý tài khoản</h1>
+    <div class="breadcrumb">
+        <a href="/Home/Admin">Admin</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Tài khoản</span>
+    </div>
+</div>
+
+<!-- Account List Card -->
+<div class="card fade-in">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="m-0">Danh sách tài khoản</h2>
+    
+    </div>
+
+    <div class="card-body">
+        <table id="tblTaiKhoan" class="table table-bordered table-striped align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 60px;">STT</th>
+                    <th>@Html.DisplayNameFor(model => model.First().HoTen)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().Email)</th>
+                    <th>Loại tài khoản</th>
+                    <th>@Html.DisplayNameFor(model => model.First().NgayDangKy)</th>
+                    <th style="width: 200px;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    i++;
+                    <tr id="trow_@item.Id">
+                        <td>@i</td>
+                        <td>@item.HoTen</td>
+                        <td>@item.Email</td>
+                        <td>@item.IdLoaiTaiKhoanNavigation?.TenLoaiTaiKhoan</td>
+                        <td>@item.NgayDangKy?.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">
+                                <i class="fas fa-edit"></i> Sửa
+                            </a>
+                            <button type="button" class="btn btn-sm btn-danger btnDelete" data-id="@item.Id">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $(".btnDelete").click(function () {
+                var id = $(this).data("id");
+                var conf = confirm('Bạn có muốn xóa tài khoản này không?');
+
+                if (conf === true) {
+                    $.ajax({
+                        url: "/admin/TaiKhoan/Delete",
+                        type: 'POST',
+                        data: { id: id },
+                        success: function (rs) {
+                            if (rs.success) {
+                                $('#trow_' + id).remove();
+                            } else {
+                                alert(rs.message || "Không thể xóa tài khoản!");
+                            }
+                        },
+                        error: function () {
+                            alert("Có lỗi xảy ra khi xóa tài khoản!");
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;1,200;1,400;1,500&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+}
+
+/* Wrapper */
+#wrapper {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Header */
+#header {
+    width: 100%;
+    padding: 0px 30px;
+    margin-top: 33px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+#menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+    #menu .item {
+        margin: 0px 25px;
+    }
+
+        #menu .item a {
+            color: #626a67;
+            text-decoration: none;
+        }
+
+#actions {
+    display: flex;
+}
+
+    #actions .item {
+        margin-left: 22px;
+    }
+
+/* Banner */
+#banner {
+    width: 100%;
+    background-image: url(/anh/pexels-pixabay-356056.jpg);
+    background-size: cover;
+    height: 463px;
+    margin-top: 40px;
+    display: flex;
+    padding: 0px 133px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+    #banner .box-left, #banner .box-right {
+        width: 50%;
+        padding: 20px;
+    }
+
+        #banner .box-left h2 {
+            font-size: 48px;
+            color: aliceblue;
+        }
+
+        #banner .box-left p {
+            color: #d0d0d0;
+        }
+
+        #banner .box-left button {
+            width: 191px;
+            height: 40px;
+            margin-top: 41px;
+            background: #1d1a1a;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 20px;
+            transition: 0.4s;
+        }
+
+            #banner .box-left button:hover {
+                background: #626a67;
+            }
+
+    #banner .box-right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+        #banner .box-right img {
+            margin: 0px 10px;
+            animation: animation 3s infinite linear;
+        }
+
+@keyframes animation {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.to-bottom {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Products Section */
+#wp-products {
+    padding-top: 116px;
+    padding-bottom: 78px;
+    padding-left: 134px;
+    padding-right: 134px;
+}
+
+    #wp-products h2 {
+        text-align: center;
+        margin-bottom: 76px;
+        font-size: 32px;
+        color: #626a67;
+    }
+
+/* Contact Form */
+.contact-container {
+    width: 50%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+    /* Tiêu đề */
+    .contact-container h2 {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    /* Mô tả */
+    .contact-container p {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 20px;
+    }
+
+    /* Ô nhập liệu */
+    .contact-container input,
+    .contact-container textarea {
+        width: calc(100% - 24px); /* Đảm bảo không bị tràn */
+        padding: 12px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: 0.3s;
+        background-color: #f8f8f8;
+        box-sizing: border-box; /* Đảm bảo padding không làm tràn viền */
+        display: block; /* Giữ ô input và textarea trên một dòng */
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+        /* Hiệu ứng khi focus vào ô nhập liệu */
+        .contact-container input:focus,
+        .contact-container textarea:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+            background-color: #fff;
+        }
+
+    /* Nút gửi */
+    .contact-container button {
+        width: 100%;
+        padding: 12px;
+        background-color: #007bff;
+        border: none;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+        /* Hiệu ứng hover cho nút gửi */
+        .contact-container button:hover {
+            background-color: #0056b3;
+        }
+
+/* Sale off Section */
+#saleoff {
+    width: 100%;
+    display: flex;
+    height: 322px;
+    flex-wrap: wrap;
+}
+
+    #saleoff .box-left {
+        background: #3e413e;
+        text-align: center;
+        min-height: 322px;
+        padding: 20px;
+    }
+
+        #saleoff .box-left h1 {
+            padding-top: 38px;
+        }
+
+        #saleoff .box-left span:nth-child(1) {
+            color: #fff;
+            font-size: 50px;
+        }
+
+        #saleoff .box-left span:nth-child(2) {
+            color: #de9713;
+            font-size: 100px;
+        }
+
+    #saleoff .box-right {
+        background-image: url(/Content/anh/abc.jpg);
+        background-size: cover;
+        flex: 1;
+    }
+
+/* Comments Section */
+#comment {
+    width: 1000px;
+    height: 478px;
+    margin: 0px auto;
+    margin-top: 100px;
+    margin-bottom: 50px;
+}
+
+    #comment h2 {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 32px;
+        color: #626a67;
+    }
+
+#comment-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1000px;
+    height: 400px;
+    list-style: none;
+    overflow: hidden;
+}
+
+#list-comment {
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    transition: 0.5s;
+}
+
+    #list-comment .item {
+        width: 100%;
+        height: 100%;
+        background: #1d1a1a;
+        border-radius: 20px;
+        padding-top: 50px;
+    }
+
+        #list-comment .item .avatar {
+            text-align: center;
+            margin-top: 13px;
+        }
+
+        #list-comment .item .name {
+            text-align: center;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        #list-comment .item .text {
+            padding: 20px 50px;
+            color: #fff;
+        }
+
+/* Footer */
+#footer {
+    width: 100%;
+    background: rgb(0, 0, 0, 0.79);
+    height: 300px;
+    margin-top: 200px;
+    padding: 0px 63px;
+    padding-top: 57px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+    #footer .box {
+        width: 250px;
+        color: #fff;
+    }
+
+        #footer .box .quick-menu {
+            margin-top: 40px;
+        }
+
+            #footer .box .quick-menu .item {
+                margin-bottom: 12px;
+            }
+
+        #footer .box .quick-menu,
+        .item a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        #footer .box form input {
+            width: 294px;
+            height: 42px;
+            background: transparent;
+            padding-left: 20px;
+            color: #fff;
+            margin-top: 30px;
+        }
+
+        #footer .box form button {
+            background: #362f2f;
+            box-shadow: 5px 5px 4px rgb(0, 0, 0.25);
+            width: 163px;
+            height: 38px;
+            margin-top: 29px;
+            color: #fff;
+        }
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    #header {
+        padding: 0px 20px;
+        margin-top: 10px;
+    }
+
+    #menu {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #banner {
+        flex-direction: column;
+        padding: 0px 20px;
+        height: auto;
+    }
+
+        #banner .box-left,
+        #banner .box-right {
+            width: 100%;
+            text-align: center;
+        }
+
+    #wp-products {
+        padding: 20px;
+    }
+
+    #list-posts {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .post-item {
+        width: 100%;
+        padding: 15px;
+    }
+
+    #footer {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+        #footer .box {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+    .contact-container {
+        width: 90%;
+    }
+}

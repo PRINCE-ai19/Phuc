@@ -1,0 +1,161 @@
+﻿@using TMDT_NC.Areas.Admin.Models
+@model SanPhamRequest
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<div class="content-header">
+    <h1>Cập nhật sản phẩm</h1>
+    <div class="breadcrumb">
+        <a href="/Home/Admin">Admin</a>
+        <i class="fas fa-chevron-right"></i>
+        <a href="/Admin/SanPham">Sản phẩm</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Sửa</span>
+    </div>
+</div>
+
+<div class="card" style="max-width: 850px;">
+    <div class="card-header">
+        <h2 style="margin: 0;">Chỉnh sửa sản phẩm</h2>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@Model.Id" enctype="multipart/form-data" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">Tên sản phẩm</label>
+                <input asp-for="TenSanPham" class="form-control" placeholder="Nhập tên sản phẩm..." />
+                <span asp-validation-for="TenSanPham" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Danh mục</label>
+                <select asp-for="DanhMucId" class="form-control">
+                    <option value="">-- Chọn danh mục --</option>
+                    @foreach (var dm in ViewBag.DanhMucs)
+                    {
+                        <option value="@dm.Id" selected="@(dm.Id == Model.DanhMucId)">
+                            @dm.TenDanhMuc
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Thương hiệu</label>
+                <input asp-for="ThuongHieu" class="form-control" placeholder="VD: Quốc qia..." />
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Giá (VNĐ)</label>
+                    <input asp-for="Gia" class="form-control" type="number" />
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Số lượng tồn</label>
+                    <input asp-for="SoLuongTon" class="form-control" type="number" min="0" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+            </div>
+
+            <!-- Ảnh hiện có -->
+            <div class="mb-3">
+                <label class="form-label">Hình ảnh hiện tại</label>
+                <div id="current-images" style="display:flex; flex-wrap:wrap; gap:10px;">
+                    @if (ViewBag.HinhAnhs != null && ((List<TMDT_NC.Models.Entity.HinhAnhSanPham>)ViewBag.HinhAnhs).Any())
+                    {
+                        foreach (var img in (List<TMDT_NC.Models.Entity.HinhAnhSanPham>)ViewBag.HinhAnhs)
+                        {
+                            <div class="image-box" data-id="@img.Id" style="position:relative;">
+                                <img src="/images/products/@img.HinhAnh"
+                                     style="width:100px;height:100px;object-fit:cover;border:1px solid #ccc;border-radius:6px;">
+                                <button type="button" class="btn btn-sm btn-danger btnDeleteImage"
+                                        data-id="@img.Id"
+                                        style="position:absolute;top:-6px;right:-6px;border-radius:50%;padding:4px 7px;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">Chưa có hình ảnh nào.</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Upload ảnh mới -->
+            <div class="mb-3">
+                <label class="form-label">Thêm ảnh mới</label>
+                <input asp-for="Hinhanh" class="form-control" type="file" multiple accept="image/*" id="imgInput" />
+                <div id="preview" style="display:flex;flex-wrap:wrap;margin-top:10px;"></div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Quay lại
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Lưu thay đổi
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // Hiển thị ảnh preview khi chọn thêm ảnh mới
+        $("#imgInput").on("change", function () {
+            $("#preview").html("");
+            const files = this.files;
+            if (files.length > 0) {
+                Array.from(files).forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        $("#preview").append(`
+                            <div style="margin:5px;">
+                                <img src="${e.target.result}"
+                                    style="width:100px;height:100px;object-fit:cover;border-radius:8px;border:1px solid #ccc;">
+                            </div>`);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        });
+
+        // Xóa ảnh cũ bằng Ajax
+        $(document).on("click", ".btnDeleteImage", function () {
+            const id = $(this).data("id");
+           
+            const conf = confirm("Bạn có chắc muốn xóa ảnh này?");
+            if (!conf) return;
+
+            $.ajax({
+                url: "/admin/SanPham/DeleteImage",
+                type: "POST",
+                data: { id: id },
+                success: function (rs) {
+                    if (rs.success) {
+                        $(`.image-box[data-id='${id}']`).remove();
+                    } else {
+                        alert(rs.message || "Không thể xóa ảnh!");
+                    }
+                },
+                error: function () {
+                    alert("Có lỗi xảy ra khi xóa ảnh!");
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,75 @@
+﻿@model TMDT_NC.Areas.Admin.Models.TaiKhoanRequest
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Sửa tài khoản";
+}
+
+<partial name="_StatusMessage" />
+
+<!-- Content Header -->
+<div class="content-header">
+    <h1>Sửa tài khoản</h1>
+    <div class="breadcrumb">
+        <a asp-area="" asp-controller="Home" asp-action="Admin">Admin</a>
+        <i class="fas fa-chevron-right"></i>
+        <a asp-area="Admin" asp-controller="TaiKhoan" asp-action="Index">Tài khoản</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Sửa</span>
+    </div>
+</div>
+
+<!-- Edit Account Card -->
+<div class="card fade-in">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="m-0">Sửa thông tin tài khoản</h2>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="HoTen" class="form-label"></label>
+                <input asp-for="HoTen" class="form-control" />
+                <span asp-validation-for="HoTen" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+       
+
+            <div class="form-group mb-3">
+                <label asp-for="SoDienThoai" class="form-label"></label>
+                <input asp-for="SoDienThoai" class="form-control" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DiaChi" class="form-label"></label>
+                <input asp-for="DiaChi" class="form-control" />
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="IdLoaiTaiKhoan" class="form-label"></label>
+                <select asp-for="IdLoaiTaiKhoan"
+                        class="form-control"
+                        asp-items="@(new SelectList(ViewBag.LoaiTaiKhoan, "Id", "TenLoaiTaiKhoan", Model.IdLoaiTaiKhoan))">
+                    <option value="">-- Chọn loại tài khoản --</option>
+                </select>
+                <span asp-validation-for="IdLoaiTaiKhoan" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</div>
+
+

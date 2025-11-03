@@ -1,0 +1,285 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+
+    <!-- FontAwesome & jQuery -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* ==============================
+                   ADMIN DASHBOARD - WHITE THEME
+                   Author: PHUC
+                   ============================== */
+
+        /* ===== Cấu hình chung ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ===== Sidebar ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 240px;
+            height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+            .sidebar-header h3 {
+                margin: 0;
+                font-size: 22px;
+                color: #333;
+            }
+
+        .sidebar-menu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .sidebar-menu li {
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+                .sidebar-menu li a {
+                    display: flex;
+                    align-items: center;
+                    padding: 14px 20px;
+                    color: #333;
+                    text-decoration: none;
+                    font-size: 15px;
+                    transition: 0.2s ease;
+                }
+
+                    .sidebar-menu li a i {
+                        width: 22px;
+                        margin-right: 10px;
+                        font-size: 16px;
+                        color: #4c4cff;
+                    }
+
+                    .sidebar-menu li a:hover,
+                    .sidebar-menu li.active a {
+                        background-color: #f0f2ff;
+                        color: #4c4cff;
+                    }
+
+        /* ===== Main content ===== */
+        .main-content {
+            margin-left: 240px;
+            padding: 40px;
+            background-color: #ffffff;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            color: #222;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        /* ===== Breadcrumb ===== */
+        .breadcrumb {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+            .breadcrumb a {
+                color: #4c4cff;
+                text-decoration: none;
+            }
+
+                .breadcrumb a:hover {
+                    text-decoration: underline;
+                }
+
+        /* ===== Buttons ===== */
+        .btn {
+            display: inline-block;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+            .btn i {
+                margin-right: 5px;
+            }
+
+        .btn-primary {
+            background-color: #4c4cff;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: #2e2ebf;
+            }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+
+            .btn-danger:hover {
+                background-color: #b42b39;
+            }
+
+        /* ===== Table ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        thead {
+            background-color: #f5f6ff;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tbody tr:hover {
+            background-color: #f2f4ff;
+        }
+
+        /* ===== Action links ===== */
+        a.action-link {
+            color: #4c4cff;
+            font-weight: 500;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+            a.action-link:hover {
+                text-decoration: underline;
+            }
+
+        /* ===== Forms ===== */
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            max-width: 700px;
+        }
+
+            form label {
+                display: block;
+                font-weight: 600;
+                margin-bottom: 6px;
+                color: #444;
+            }
+
+            form input[type="text"],
+            form input[type="number"],
+            form input[type="email"],
+            form textarea,
+            form select {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                margin-bottom: 15px;
+                font-size: 14px;
+            }
+
+                form input:focus,
+                form textarea:focus,
+                form select:focus {
+                    border-color: #4c4cff;
+                    outline: none;
+                }
+
+        /* ===== Card ===== */
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Admin</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+                <a href="/Home/Admin"><i class="fas fa-tachometer-alt"></i><span>Tổng quan</span></a>
+            </li>
+
+            <li class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Customers" ? "active" : "")">
+                <a href="/Admin/TaiKhoan/Index"><i class="fas fa-users"></i><span>Quản lý khách hàng</span></a>
+            </li>
+
+            <li class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "DanhMuc" ? "active" : "")">
+                <a href="/Admin/DanhMuc/Index"><i class="fas fa-list"></i><span>Danh mục sản phẩm</span></a>
+            </li>
+
+            <li class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "SanPham" ? "active" : "")">
+                <a href="/Admin/SanPham/Index"><i class="fas fa-box-open"></i><span>Sản phẩm</span></a>
+            </li>
+
+            <li class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")">
+                <a href="/Admin/Orders"><i class="fas fa-shopping-cart"></i><span>Đơn hàng</span></a>
+            </li>
+
+            <li>
+                <a href="/DangNhap/DangNhap"><i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

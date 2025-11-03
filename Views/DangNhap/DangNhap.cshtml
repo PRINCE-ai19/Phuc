@@ -1,0 +1,83 @@
+﻿@model dynamic
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/login.css">
+    <title>Đăng nhập / Đăng ký</title>
+</head>
+<body>
+
+    <div class="container" id="container">
+
+        <!-- Form Đăng ký -->
+        <div class="form-container sign-up">
+            <form asp-action="DangKy" asp-controller="DangNhap" method="post">
+                <h1>Tạo tài khoản</h1>
+                <span>hoặc dùng email của bạn để đăng ký</span>
+
+                <input type="text" name="HoTen" placeholder="Họ tên" required />
+                <input type="tel" name="SoDienThoai" placeholder="Số điện thoại" />
+                <input type="email" name="Email" placeholder="Email" required />
+                <input type="password" name="MatKhau" placeholder="Mật khẩu" required minlength="6" />
+                <input type="password" name="XacNhanMatKhau" placeholder="Xác nhận mật khẩu" required minlength="6" />
+
+                @if (ViewBag.TB != null && ViewBag.Form == "DangKy")
+                {
+                    <div style="color:#ff4444; margin-top:10px;">@ViewBag.TB</div>
+                }
+
+                <button type="submit">Đăng ký</button>
+            </form>
+        </div>
+
+        <!-- Form Đăng nhập -->
+        <div class="form-container sign-in">
+            <form asp-action="DangNhap" asp-controller="DangNhap" method="post">
+                <h1>Đăng nhập</h1>
+                <span>hoặc sử dụng email hoặc số điện thoại</span>
+
+                <input type="text" name="TaiKhoan" placeholder="Email hoặc Số điện thoại" required />
+                <input type="password" name="MatKhau" placeholder="Mật khẩu" required minlength="6" />
+
+                <a href="/DangNhap/QuenMatKhau">Quên mật khẩu?</a>
+                <button type="submit">Đăng nhập</button>
+
+                @if (ViewBag.TB != null && ViewBag.Form == "DangNhap")
+                {
+                    <div style="color:#ff4444; margin-top:10px;">@ViewBag.TB</div>
+                }
+
+                @if (TempData["ThongBao"] != null)
+                {
+                    <div style="color:green; margin-top:10px;">@TempData["ThongBao"]</div>
+                }
+            </form>
+        </div>
+
+        <!-- Hiệu ứng chuyển form -->
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1>Chào mừng trở lại!</h1>
+                    <p>Nhập thông tin cá nhân của bạn để sử dụng tất cả các tính năng của trang web</p>
+                    <button class="hidden" id="login">Đăng nhập</button>
+                </div>
+                <div class="toggle-panel toggle-right">
+                    <h1>Xin chào!</h1>
+                    <p>Đăng ký thông tin cá nhân của bạn để sử dụng tất cả các tính năng của trang web</p>
+                    <button class="hidden" id="register">Đăng ký</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>
